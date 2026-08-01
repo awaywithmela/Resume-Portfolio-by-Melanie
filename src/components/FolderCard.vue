@@ -1,7 +1,7 @@
 <template>
   <div class="folder-card-wrap relative w-full">
     <div
-      class="folder-tab relative z-10 inline-block rounded-t-3xl border border-[var(--folder-border)] border-b-0 bg-[var(--folder-tab-bg)] px-7 py-1 -mb-[1px]">
+      class="folder-tab relative z-10 inline-block max-w-full rounded-t-3xl border border-[var(--folder-border)] border-b-0 bg-[var(--folder-tab-bg)] px-4 py-1 -mb-[1px] sm:px-7">
       <span class="text-sm font-bold tracking-wide text-[var(--folder-title)]">
         {{ title }}
       </span>
@@ -12,7 +12,7 @@
     </div>
 
     <div
-      class="folder-body relative rounded-2xl rounded-tl-none border border-[var(--folder-border)] bg-[var(--folder-body-bg)] p-6 shadow-xl backdrop-blur-md overflow-hidden md:p-8">
+      class="folder-body relative rounded-2xl rounded-tl-none border border-[var(--folder-border)] bg-[var(--folder-body-bg)] p-4 shadow-xl backdrop-blur-md overflow-hidden sm:p-6 md:p-8">
       <slot />
     </div>
   </div>

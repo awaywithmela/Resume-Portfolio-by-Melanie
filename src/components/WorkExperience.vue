@@ -51,11 +51,11 @@ import FolderCard from './FolderCard.vue'
 const experiences = [
     {
         company: "Sybergate NZ Ltd",
-        role: "Mobile/Frontend Developer",
+        role: "Mobile/Fullstack Developer", 
         date: "2026 – Present",
         location: "Remote | Auckland, NZ",
         points: [
-            "Developing and maintaining the Ipsos Timesheet App (Interviewer Self-Service Portal) using Flutter and Dart, supporting robust offline timesheet logging for field interviewers.",
+            "Developing and maintaining the Ipsos Timesheet App and Interviewer Self-Service Portal using Flutter and Dart, supporting robust timesheet logging for field interviewers.",
             "Implementing responsive layout designs, security measures, and validation for in-field working hours, administrative task times, and travel data.",
             "Collaborating on RESTful API integrations with backend services using Riverpod state management and Dio client.",
             "Partnering with Auckland-based management to design user-centered workflows that improve timesheet approval efficiency."

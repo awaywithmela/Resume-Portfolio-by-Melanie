@@ -1,10 +1,10 @@
 <template>
-    <div class="w-full mb-12 flex flex-col items-center gap-6">
+    <div class="project-spotlight-wrap w-full mb-12 flex flex-col items-center gap-6 px-2 sm:px-0">
         <div
-            class="project-spotlight-card w-full relative rounded-3xl overflow-hidden bg-[#130924] border border-purple-500/10 text-white shadow-2xl h-[500px] md:h-[600px] flex flex-col items-center justify-end p-8 pb-4 md:p-12 md:pb-6 group transition-all duration-500 font-['Outfit']">
+            class="project-spotlight-card w-full relative rounded-[22px] md:rounded-3xl overflow-hidden bg-[#130924] border-2 border-purple-300/25 text-white shadow-2xl min-h-[540px] md:h-[600px] flex flex-col items-center justify-end px-4 pb-6 pt-20 sm:p-8 sm:pb-6 md:p-12 group transition-all duration-500 font-['Outfit']">
 
             <!-- Floating Section Title -->
-            <h2 class="absolute top-6 left-6 md:top-8 md:left-8 z-10 text-lg md:text-2xl font-bold text-white/90 lowercase tracking-wide">
+            <h2 class="absolute top-5 left-5 right-16 md:top-8 md:left-8 z-10 text-lg md:text-2xl font-bold text-white/90 lowercase tracking-wide">
                 school & personal projects
             </h2>
 
@@ -24,7 +24,7 @@
             </div>
 
             <!-- Main Content -->
-            <div class="relative z-10 text-center max-w-4xl mx-auto space-y-2 px-12 md:px-20 pointer-events-none">
+            <div class="relative z-10 w-full text-center max-w-4xl mx-auto space-y-2 px-1 sm:px-14 md:px-20 pointer-events-none">
                 <transition name="slide-fade" mode="out-in">
                     <div :key="currentProject.title" class="flex flex-col items-center space-y-4">
 
@@ -73,17 +73,17 @@
 
                 <!-- Navigation Arrows -->
                 <button @click="prevProject"
-                    class="absolute top-1/2 left-4 md:left-6 -translate-y-1/2 p-3 text-white/70 hover:text-white hover:scale-110 transition-all cursor-pointer z-20 bg-black/20 hover:bg-black/40 rounded-full backdrop-blur-sm shadow-lg border border-white/10 pointer-events-auto"
+                    class="project-nav project-nav-prev absolute p-2.5 text-white/70 hover:text-white hover:scale-110 transition-all cursor-pointer z-20 bg-black/30 hover:bg-black/50 rounded-full backdrop-blur-sm shadow-lg border border-white/10 pointer-events-auto sm:p-3"
                     aria-label="Previous Project">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 md:h-10 md:w-10" fill="none"
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-8 sm:w-8 md:h-10 md:w-10" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
                 <button @click="nextProject"
-                    class="absolute top-1/2 right-4 md:right-6 -translate-y-1/2 p-3 text-white/70 hover:text-white hover:scale-110 transition-all cursor-pointer z-20 bg-black/20 hover:bg-black/40 rounded-full backdrop-blur-sm shadow-lg border border-white/10 pointer-events-auto"
+                    class="project-nav project-nav-next absolute p-2.5 text-white/70 hover:text-white hover:scale-110 transition-all cursor-pointer z-20 bg-black/30 hover:bg-black/50 rounded-full backdrop-blur-sm shadow-lg border border-white/10 pointer-events-auto sm:p-3"
                     aria-label="Next Project">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 md:h-10 md:w-10" fill="none"
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-8 sm:w-8 md:h-10 md:w-10" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
@@ -159,6 +159,46 @@ const prevProject = () => {
 </script>
 
 <style scoped>
+.project-spotlight-card {
+    box-shadow:
+        0 18px 50px rgb(7 3 18 / 45%),
+        0 0 0 1px rgb(192 132 252 / 8%);
+}
+
+@media (max-width: 639px) {
+    .project-spotlight-wrap {
+        margin-top: 0.5rem;
+        margin-bottom: 3.5rem;
+    }
+}
+
+.project-nav {
+    top: -3.25rem;
+}
+
+.project-nav-prev {
+    left: 0.25rem;
+}
+
+.project-nav-next {
+    right: 0.25rem;
+}
+
+@media (min-width: 640px) {
+    .project-nav {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .project-nav-prev {
+        left: 1rem;
+    }
+
+    .project-nav-next {
+        right: 1rem;
+    }
+}
+
 .fade-enter-active,
 .fade-leave-active {
     transition: opacity 0.5s ease;

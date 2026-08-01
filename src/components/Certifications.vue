@@ -23,12 +23,12 @@
         <!-- Modal Portal -->
         <Teleport to="body">
             <Transition name="fade">
-                <div v-if="selectedCert" class="fixed inset-0 z-60 flex items-center justify-center p-4">
+                <div v-if="selectedCert" class="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4">
                     <!-- Backdrop -->
                     <div class="absolute inset-0 bg-black/60 backdrop-blur-md" @click="closeModal"></div>
 
                     <!-- Modal Content -->
-                    <div class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl scale-100">
+                    <div class="relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl scale-100 sm:max-h-[calc(100dvh-2rem)]">
                         <!-- Close Button -->
                         <button @click="closeModal"
                             class="absolute top-4 right-4 z-10 rounded-full bg-black/20 p-1 text-white hover:bg-black/40 transition-colors">
@@ -40,7 +40,7 @@
                         </button>
 
                         <!-- Image Area -->
-                        <div class="w-full h-auto bg-transparent flex items-center justify-center overflow-hidden">
+                        <div class="w-full min-h-0 bg-transparent flex items-center justify-center overflow-auto">
                             <img v-if="selectedCert.image" :src="selectedCert.image" :alt="selectedCert.title"
                                 class="w-full h-auto block" />
                             <div v-else class="text-slate-300 flex flex-col items-center">
@@ -54,7 +54,7 @@
                         </div>
 
                         <!-- Content Area -->
-                        <div class="p-6">
+                        <div class="shrink-0 p-4 sm:p-6">
                             <h3 class="text-xl font-bold text-slate-800 mb-1">{{ selectedCert.title }}</h3>
                             <p class="text-xs text-purple-600 font-semibold mb-4">{{ selectedCert.date }}</p>
                             <p class="text-sm text-slate-600 leading-relaxed">

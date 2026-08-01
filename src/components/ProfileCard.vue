@@ -27,7 +27,7 @@ onMounted(() => {
 
 <template>
   <BorderGlow className="w-full rounded-3xl overflow-hidden relative">
-    <div class="p-8 w-full relative">
+    <div class="w-full relative p-4 pt-5 sm:p-6 md:p-8">
       <!-- Window Controls -->
       <div class="mb-6 flex gap-2">
         <div class="h-3 w-3 rounded-full bg-pink-400"></div>
@@ -36,7 +36,7 @@ onMounted(() => {
       </div>
 
       <!-- Social Icons -->
-      <div class="mb-8 flex flex-wrap items-center justify-end gap-x-5 gap-y-3 md:absolute md:top-8 md:right-8 md:mb-0">
+      <div class="mb-7 flex flex-wrap items-center justify-end gap-x-4 gap-y-3 pl-12 sm:pl-0 md:absolute md:top-8 md:right-8 md:mb-0">
         <div class="flex items-center gap-2">
           <a href="https://www.instagram.com/mella.l_a/?hl=en" target="_blank" rel="noopener noreferrer"
             class="profile-handle font-bold tracking-wider text-slate-400 whitespace-nowrap leading-none">
@@ -69,10 +69,10 @@ onMounted(() => {
 
       </div>
 
-      <div class="flex flex-col gap-8 md:flex-row md:items-center">
+      <div class="flex flex-col gap-6 sm:gap-8 md:flex-row md:items-center">
         <!-- Photo -->
-        <div class="shrink-0">
-          <div class="relative h-48 w-48 overflow-hidden rounded-2xl bg-yellow-200 shadow-inner">
+        <div class="shrink-0 self-center md:self-auto">
+          <div class="relative h-40 w-40 overflow-hidden rounded-2xl bg-yellow-200 shadow-inner sm:h-48 sm:w-48">
             <!-- Placeholder for user image, using a cute gradient for now if no image -->
             <img src="../assets/images/mela.png" alt="Profile"
               class="h-full w-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" />
@@ -82,7 +82,7 @@ onMounted(() => {
         <!-- Info -->
         <div class="flex-1 space-y-4">
           <!-- Greeting Headline -->
-          <h1 class="font-black text-slate-100 tracking-tight mb-2 leading-snug flex items-center flex-wrap gap-x-2">
+          <h1 class="profile-title font-black text-slate-100 tracking-tight mb-2 leading-snug flex items-center flex-wrap gap-x-2">
             <span class="hi-pressure relative inline-block h-[46px] w-[92px] shrink-0 md:h-[34px] md:w-[72px]">
               <TextPressure
                 text="Hi!,"
@@ -97,8 +97,8 @@ onMounted(() => {
                 :minFontSize="28"
               />
             </span>
-            <span class="text-purple-600 font-extrabold">{{ typedText2 }}</span>
-            <span class="animate-blink text-purple-600 font-extrabold">|</span>
+            <span class="profile-name text-purple-600 font-extrabold">{{ typedText2 }}</span>
+            <span class="profile-cursor animate-blink text-purple-600 font-extrabold">|</span>
           </h1>
 
           <!-- Bio -->
@@ -159,6 +159,26 @@ onMounted(() => {
 .profile-bio {
   font-size: 13px !important;
   line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .profile-title {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .profile-name,
+  .profile-cursor {
+    grid-row: 1;
+  }
+
+  .hi-pressure {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
 }
 
 :global(.portfolio-shell.theme-light) .hi-pressure :deep(.text-pressure-title) {
