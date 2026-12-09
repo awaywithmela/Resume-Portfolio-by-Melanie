@@ -23,12 +23,12 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import TiltedCard from './design/TiltedCard.vue'
-import imageMtKulago from '../assets/images/image 5.jpg'
-import imageBohol from '../assets/images/image.png'
-import imageGameExpo from '../assets/images/IMG_4199.JPG'
-import imageDjangoGirls from '../assets/images/django girls coach.jpg'
-import imageDataEngineering from '../assets/images/image copy.png'
+import TiltedCard from '@/shared/components/effects/TiltedCard.vue'
+import imageMtKulago from '@/assets/images/image 5.jpg'
+import imageBohol from '@/assets/images/image.png'
+import imageGameExpo from '@/assets/images/IMG_4199.JPG'
+import imageDjangoGirls from '@/assets/images/django girls coach.jpg'
+import imageDataEngineering from '@/assets/images/image copy.png'
 
 const scrollContainer = ref(null)
 const currentIndex = ref(0)

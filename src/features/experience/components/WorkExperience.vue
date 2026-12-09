@@ -46,7 +46,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import FolderCard from './FolderCard.vue'
+import FolderCard from '@/shared/components/FolderCard.vue'
 
 const experiences = [
     {
@@ -144,7 +144,7 @@ const selectedJob = ref(experiences[0])
 
 .work-experience-panel li span:last-child {
     color: #ffffff;
-    font-size: 15px !important;
+    font-size: 14px !important;
     line-height: 1.6;
 }
 
@@ -174,10 +174,6 @@ const selectedJob = ref(experiences[0])
 @media (max-width: 767px) {
     .work-experience-panel h3 {
         font-size: 20px !important;
-    }
-
-    .work-experience-panel li span:last-child {
-        font-size: 14px !important;
     }
 }
 

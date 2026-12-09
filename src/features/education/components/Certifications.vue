@@ -57,7 +57,7 @@
                         <div class="shrink-0 p-4 sm:p-6">
                             <h3 class="text-xl font-bold text-slate-800 mb-1">{{ selectedCert.title }}</h3>
                             <p class="text-xs text-purple-600 font-semibold mb-4">{{ selectedCert.date }}</p>
-                            <p class="text-sm text-slate-600 leading-relaxed">
+                            <p class="allow-xs cert-modal-desc text-slate-600 leading-relaxed">
                                 {{ selectedCert.description }}
                             </p>
                         </div>
@@ -70,16 +70,16 @@
 
 <script setup>
 import { ref } from 'vue'
-import FolderCard from './FolderCard.vue'
+import FolderCard from '@/shared/components/FolderCard.vue'
 
 // Import Certificate Images
-import imgPyTsada from '../assets/images/PyTsada.jpg'
-import imgTesda from '../assets/images/TesdaCert.jpg'
-import imgVolunteers from '../assets/images/Volunteers.png'
-import imgWordPress from '../assets/images/WordPress.jpg'
-import imgGoogle from '../assets/images/Google Certificate.jpg'
-import imgFligno from '../assets/images/Fligno.jpeg'
-import imgFastAPI from '../assets/images/FastAPI.png'
+import imgPyTsada from '@/assets/images/PyTsada.jpg'
+import imgTesda from '@/assets/images/TesdaCert.jpg'
+import imgVolunteers from '@/assets/images/Volunteers.png'
+import imgWordPress from '@/assets/images/WordPress.jpg'
+import imgGoogle from '@/assets/images/Google Certificate.jpg'
+import imgFligno from '@/assets/images/Fligno.jpeg'
+import imgFastAPI from '@/assets/images/FastAPI.png'
 
 const certifications = [
     {
@@ -209,15 +209,20 @@ const closeModal = () => {
 
 .cert-title {
     color: var(--cert-dark-text);
-    font-size: 12px !important;
+    font-size: 14px !important;
     line-height: 1.35;
 }
 
 .cert-date {
     color: var(--cert-dark-date);
-    font-size: 11px !important;
+    font-size: 12px !important;
     line-height: 1.25;
     opacity: 0.82;
+}
+
+.cert-modal-desc {
+    font-size: 14px !important;
+    line-height: 1.6;
 }
 
 .cert-icon {

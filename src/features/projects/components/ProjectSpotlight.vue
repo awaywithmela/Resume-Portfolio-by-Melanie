@@ -1,12 +1,12 @@
 <template>
-    <div class="project-spotlight-wrap w-full mb-12 flex flex-col items-center gap-6 px-2 sm:px-0">
-        <div
-            class="project-spotlight-card w-full relative rounded-[22px] md:rounded-3xl overflow-hidden bg-[#130924] border-2 border-purple-300/25 text-white shadow-2xl min-h-[540px] md:h-[600px] flex flex-col items-center justify-end px-4 pb-6 pt-20 sm:p-8 sm:pb-6 md:p-12 group transition-all duration-500 font-['Outfit']">
+    <div class="project-spotlight-wrap w-full mb-12 flex flex-col items-center gap-5 md:gap-6 px-2 sm:px-0">
+        <!-- Section Title -->
+        <h2 class="w-full text-left text-lg md:text-2xl font-bold text-white lowercase tracking-wide">
+            school & personal projects
+        </h2>
 
-            <!-- Floating Section Title -->
-            <h2 class="absolute top-5 left-5 right-16 md:top-8 md:left-8 z-10 text-lg md:text-2xl font-bold text-white/90 lowercase tracking-wide">
-                school & personal projects
-            </h2>
+        <div
+            class="project-spotlight-card w-full relative rounded-[22px] md:rounded-3xl overflow-hidden bg-[#130924] border-2 border-purple-300/25 text-white shadow-2xl min-h-[540px] md:h-[600px] flex flex-col items-center justify-end px-4 pb-6 pt-20 sm:p-8 sm:pb-6 md:p-12 group transition-all duration-500">
 
             <!-- Dynamic Background Image with Purple Overlay -->
             <div class="absolute inset-0 z-0">
@@ -36,14 +36,14 @@
 
                         <!-- Description -->
                         <p
-                            class="text-sm md:text-base text-white font-semibold leading-relaxed drop-shadow-lg max-w-2xl text-center pointer-events-auto">
+                            class="spotlight-desc allow-xs text-white font-semibold leading-relaxed drop-shadow-lg max-w-2xl text-center pointer-events-auto">
                             {{ currentProject.description }}
                         </p>
 
                         <!-- Tech Stack (Purple Accent - matching stylistic choice) -->
                         <div class="flex flex-wrap justify-center gap-3 pt-3 pointer-events-auto">
                             <span
-                                class="text-xs md:text-sm text-[#e0c2ff] font-extrabold tracking-widest uppercase drop-shadow-lg font-['Outfit'] bg-purple-900/40 px-3 py-1 rounded-full border border-purple-500/30">
+                                class="text-xs md:text-sm text-[#e0c2ff] font-extrabold tracking-widest uppercase drop-shadow-lg bg-purple-900/40 px-3 py-1 rounded-full border border-purple-500/30">
                                 {{ currentProject.tech.join(' ✦ ') }}
                             </span>
                         </div>
@@ -107,45 +107,10 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import GradualBlur from './design/GradualBlur.vue'
+import GradualBlur from '@/shared/components/effects/GradualBlur.vue'
 
-// Import images
-import imgMobile from '../assets/images/Mobile.png'
-import imgGame from '../assets/images/Game.png'
-import imgAMS from '../assets/images/AMS.png'
-import imgGSD from '../assets/images/GSD.png'
-
+import { projects } from '../data/spotlightProjects'
 const currentIndex = ref(0)
-const projects = [
-    {
-        title: "Student Expense Tracker",
-        description: "A comprehensive mobile budgeting application designed for students. Features real-time transaction tracking, budget goals, and data visualization.",
-        tech: ["Flutter", "FastAPI"],
-        image: imgMobile,
-        link: "https://github.com/Araanna/FASTAPI-PHINMA-COC-STUDENT-EXPENSE-TRACKER"
-    },
-    {
-        title: "Reservation Monitoring System",
-        description: "Capstone project implementing a full-scale reservation and monitoring system for campus facilities, significantly improving administrative efficiency.",
-        tech: ["Flutter", "ReactJS", "C#"],
-        image: imgGSD,
-        link: null,
-    },
-    {
-        title: "Attendance and Management System",
-        description: "Attendance and Management System for student campus events and activities.",
-        image: imgAMS,
-        tech: ["Vuejs", "FastAPI", "MySQL"],
-        link: "https://github.com/Araanna/IT-DAYS---ATTENDANCE-MONITORING-SYSTEM"
-    },
-    {
-        title: "Unity RPG Game",
-        description: "2D Action RPG implementing classic platformer mechanics, custom physics, inventory systems, and enemy AI behaviors.",
-        tech: ["Unity", "C#"],
-        image: imgGame,
-        link: "https://github.com/Araanna/gamedev_website"
-    }
-]
 
 const currentProject = computed(() => projects[currentIndex.value])
 
@@ -159,6 +124,11 @@ const prevProject = () => {
 </script>
 
 <style scoped>
+.spotlight-desc {
+    font-size: 14px !important;
+    line-height: 1.6;
+}
+
 .project-spotlight-card {
     box-shadow:
         0 18px 50px rgb(7 3 18 / 45%),

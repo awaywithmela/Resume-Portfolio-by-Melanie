@@ -29,5 +29,5 @@
 </template>
 
 <script setup>
-import FolderCard from './FolderCard.vue'
+import FolderCard from '@/shared/components/FolderCard.vue'
 </script>

@@ -27,6 +27,7 @@
 
 html, body {
   background-color: #080710;
+  font-family: "Nunito", sans-serif;
   margin: 0;
   padding: 0;
   font-size: 16px;
@@ -55,6 +56,11 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
   font-size: 16px !important;
 }
 
+body,
+body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *) {
+  font-family: "Nunito", sans-serif !important;
+}
+
 .portfolio-shell {
   color-scheme: dark;
 }
@@ -68,11 +74,6 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
 }
 
 @media (max-width: 639px) {
-  .theme-toggle-btn {
-    top: max(0.75rem, env(safe-area-inset-top));
-    right: max(0.75rem, env(safe-area-inset-right));
-  }
-
   .professional-projects,
   .project-spotlight-card,
   .folder-card-wrap,
@@ -105,11 +106,11 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
   background: rgb(36 21 65 / 88%);
   border-color: rgb(216 180 254 / 55%);
   box-shadow: 0 10px 32px rgb(168 85 247 / 32%), inset 0 1px 0 rgb(255 255 255 / 18%);
-  transform: translateY(-2px) rotate(6deg);
+  transform: translateY(-1px);
 }
 
 .theme-toggle-btn:active {
-  transform: translateY(0) scale(0.94);
+  transform: translateY(0) scale(0.97);
 }
 
 .theme-toggle-btn:focus-visible {
@@ -126,10 +127,6 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
   stroke-linejoin: round;
   filter: drop-shadow(0 0 6px rgb(216 180 254 / 55%));
   transition: transform 220ms ease;
-}
-
-.theme-toggle-btn:hover .theme-toggle-icon {
-  transform: rotate(12deg) scale(1.06);
 }
 
 .pixel-blast-layer {
@@ -179,18 +176,18 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
 }
 
 .professional-projects h2 {
-  font-size: 14px !important;
+  font-size: 16px !important;
   line-height: 1.25 !important;
 }
 
 .professional-projects h3 {
-  font-size: 13px !important;
+  font-size: 16px !important;
   line-height: 1.35 !important;
 }
 
 .professional-projects p {
-  font-size: 12px !important;
-  line-height: 1.65 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
 }
 
 .professional-projects span,
@@ -221,14 +218,14 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
 
 .community-leadership h3 {
   color: #ffffff !important;
-  font-size: 12px !important;
+  font-size: 15px !important;
   line-height: 1.3 !important;
 }
 
 .community-leadership p {
   color: #ffffff !important;
-  font-size: 11px !important;
-  line-height: 1.45 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
 }
 
 .community-leadership .rounded-lg {
@@ -243,15 +240,15 @@ body *:not(svg):not(svg *):not(.text-pressure-title):not(.text-pressure-title *)
 
 .education-card h3 {
   color: #ffffff !important;
-  font-size: 12px !important;
+  font-size: 15px !important;
   line-height: 1.3 !important;
 }
 
 .education-card p,
 .education-card li span {
   color: #ffffff !important;
-  font-size: 11px !important;
-  line-height: 1.45 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
 }
 
 .education-card .rounded-full {
